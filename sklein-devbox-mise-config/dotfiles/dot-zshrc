@@ -74,6 +74,11 @@ if command -v rustic &> /dev/null; then
     compdef _rustic sklein-devbox-rustic
 fi
 
+# bd has no carapace completer: use its native zsh completion.
+if command -v bd &> /dev/null; then
+    source <(bd completion zsh)
+fi
+
 # fzf-tab - replace zsh's completion menu with an fzf picker (needs the fzf
 # binary, hence after `mise activate`; and after `compinit`). The plugin is
 # vendored by scripts/sync-fzf-tab.sh into ~/.config/zsh/fzf-tab.

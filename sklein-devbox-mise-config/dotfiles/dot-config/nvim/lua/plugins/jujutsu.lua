@@ -1,22 +1,49 @@
 return {
   {
-    "evanphx/jjsigns.nvim",
-    config = function()
-      require('jjsigns').setup()
+    -- Signs in the gutter, with a movable diffbase. Only started in jj repos:
+    -- gitsigns keeps handling pure git repos.
+    "algmyr/vcsigns.nvim",
+    dependencies = {
+      "algmyr/vclib.nvim",
+      "lewis6991/async.nvim",
+    },
+    opts = {
+      auto_enable = false,
+      -- @ contains the working copy in jj, so diff against @- to see changes.
+      target_commit = 1,
+    },
+    config = function(_, opts)
+      require("vcsigns").setup(opts)
 
-      local signs = require('jjsigns.signs')
-      local original_place = signs.place_signs
-      signs.place_signs = function(bufnr, signs_data)
-        local buf_line_count = vim.api.nvim_buf_line_count(bufnr)
-        local filtered = {}
-        for _, s in ipairs(signs_data) do
-          if s.line - 1 < buf_line_count then
-            table.insert(filtered, s)
-          end
+      -- Walk up from the buffer path looking for a jj repo root.
+      local function jj_root(bufnr)
+        local name = vim.api.nvim_buf_get_name(bufnr)
+        if name == "" then
+          return nil
         end
-        original_place(bufnr, filtered)
+        local dir = vim.fn.fnamemodify(name, ":p:h")
+        while dir ~= "/" do
+          if vim.fn.isdirectory(dir .. "/.jj") == 1 then
+            return dir
+          end
+          dir = vim.fn.fnamemodify(dir, ":h")
+        end
+        return nil
       end
-    end
+
+      vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+        group = vim.api.nvim_create_augroup("VCSignsJjOnly", { clear = true }),
+        callback = function(args)
+          if vim.bo[args.buf].buftype ~= "" then
+            return
+          end
+          if not jj_root(args.buf) then
+            return
+          end
+          require("vcsigns.actions").start({ bufnr = args.buf })
+        end,
+      })
+    end,
   },
   {
     "nicolasgb/jj.nvim",

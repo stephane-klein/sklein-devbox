@@ -34,6 +34,38 @@ Write as one person talking to another, not as compressed text. Rules:
   subject, verb, head noun. Rewrite any sentence that lacks one, even inside a
   bullet list.
 
+## Simple English in generated files
+
+He reads English slowly. Documentation, README files, code comments, commit
+messages, issues and pull requests written in English must stay easy for him.
+
+The writing rules above apply. Add these:
+
+- One idea per sentence. In a procedure, one instruction per sentence, and start
+  the sentence with a verb: "Run the migration", "Open the file".
+- Keep a sentence under about 20 words, and split it when it gets longer.
+- Keep a paragraph to a few sentences.
+- Prefer the plain word to the formal one: "use" not "utilize", "help" not
+  "facilitate", "start" not "commence", "about" not "regarding".
+- Avoid idioms, metaphors, humour and cultural references.
+- Avoid phrasal verbs when a single verb is clear: "start" rather than "kick
+  off", "continue" rather than "carry on".
+- Write contractions out in full in documentation: "do not", "it is".
+- Explain a technical term in a few words the first time it appears.
+- Give the main point first, then the details.
+- Repeat a word rather than replace it with a rare synonym: "file" twice reads
+  better than "file" and "artifact".
+- Do not shorten the text to save space. One more sentence is better than a
+  sentence to decode.
+
+Simplicity never changes the meaning. Keep the exact names of commands,
+options, endpoints, error messages and identifiers. Never simplify a sentence
+when the technical statement would become less precise. Simple is not childish:
+the grammar stays correct and the tone stays professional.
+
+Before ending your turn, reread each English sentence you wrote. A French
+developer who reads English slowly must understand it on the first pass.
+
 ## Stateful systems
 
 "apply"/"go"/"ok"/"continue" never authorize DB or remote execution; they mean

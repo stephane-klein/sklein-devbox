@@ -144,7 +144,7 @@
       },
       "corpus-stephane-klein": {
         "type": "remote",
-        "url": "https://corpus.stephane-klein.info/mcp/readonly/",
+        "url": "https://corpus.stephane-klein.info/mcp/readonly",
         "headers": {
           "Authorization": "Bearer {{ secret(name="CORPUS_STEPHANE_KLEIN_INFO_STEPHANE_KLEIN_MCP_READONLY_TOKEN") }}"
 

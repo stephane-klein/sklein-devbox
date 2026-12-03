@@ -110,6 +110,7 @@ run = "{{ mise_bin }} exec -- opentab web --bind 0.0.0.0 --port=8321 --headless"
 retry = true
 port = 8321
 boot_start = false
+proxy_auto_start = true
 
 # --- sklein-devbox-ingress ---------------------------------------------------
 # Wildcard subdomains over NetBird + a per-hostname TLS reverse proxy in front

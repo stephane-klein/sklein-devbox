@@ -153,7 +153,8 @@
           "Authorization": "Bearer {{ secret(name="CORPUS_STEPHANE_KLEIN_INFO_STEPHANE_KLEIN_MCP_READONLY_TOKEN") }}"
 
         },
-        "disabled": true
+        "disabled": true,
+        "codemode": true
     }
     }
   },

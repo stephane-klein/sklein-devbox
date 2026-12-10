@@ -58,6 +58,16 @@
       "context7": {
         "type": "local",
         "command": ["mise", "exec", "--cd", "/", "--", "context7-mcp", "--api-key", "{{ secret(name="CONTEXT7_APIKEY") }}"],
+        // This server talks only to the public context7.com host. Clear the
+        // daemon's Node TLS variables so its undici agent keeps the public root
+        // certificates. With both variables set, the server builds its agent
+        // with tls.getCACertificates("default"), which returns one certificate
+        // under --use-openssl-ca, and every fetch fails with
+        // UNABLE_TO_GET_ISSUER_CERT_LOCALLY.
+        "environment": {
+          "NODE_OPTIONS": "",
+          "NODE_EXTRA_CA_CERTS": ""
+        },
         "disabled": false,
         "codemode": false
       },

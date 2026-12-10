@@ -10,6 +10,12 @@ email = "contact@stephane-klein.info"
 pager = "delta"
 diff-formatter = ":git"
 
+[colors]
+# In the git format, each added or removed line is one word-level token, so the
+# default `underline = true` underlines the whole line. Keep the color and the
+# +/- markers only.
+"diff token" = { underline = false }
+
 [aliases]
 up = ["edit", "@-"]
 down = ["edit", "@+"]
@@ -22,3 +28,11 @@ commit_trailers = ''' format_signed_off_by_trailer(self) '''
 behavior = "own"
 backend = "gpg"
 key = "2918F482FCE7DCBE"
+
+# Inside jjui, show diffs side by side with difftastic. jjui sets JJUI=1 and
+# passes the preview width through COLUMNS, so difftastic wraps to the pane.
+# `side-by-side-show-both` keeps two columns even for a fully added file.
+[[--scope]]
+--when.environments = ["JJUI"]
+[--scope.ui]
+diff-formatter = ["difft", "--width=$width", "--color=always", "--display=side-by-side-show-both", "$left", "$right"]

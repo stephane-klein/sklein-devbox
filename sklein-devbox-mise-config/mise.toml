@@ -490,6 +490,23 @@ exclude = ["*.tera"]
   permissions = "0644"
 }
 
+# Visible or hidden models per provider (Settings → Models). This entry owns one
+# array, `fields.hiddenModels.value`: `merge = true` makes the repository the
+# source of truth, so mise rewrites the whole list on every apply and a model
+# hidden from the UI shows up as drift that the next apply undoes. The entry
+# above stays `merge = "missing"` because `defaultModel` and the small-model
+# settings belong to the UI once chosen.
+#
+# `version` is part of the source on purpose: on a fresh machine mise creates
+# `preferences.json` from this file, and OpenChamber refuses a preferences
+# document without `version: 1` and then blocks every settings save. Update
+# this value when OpenChamber bumps the preferences document version.
+"~/.config/openchamber/preferences.json/model-visibility" = {
+  source = "files/openchamber/model-visibility.json",
+  merge = true,
+  permissions = "0644"
+}
+
 # OpenChamber rewrites this file from its Settings → MCP panel, so mise cannot
 # own it whole. `merge = "missing"` seeds a fresh machine and fills the keys
 # the file lacks, and leaves the values already there alone: a toggle made in

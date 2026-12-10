@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "fields": {
+    "hiddenModels": {
+      "value": [
+        {
+          "providerID": "deepseek",
+          "modelID": "deepseek-v4-pro"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "nemotron-3.5-lightning-free"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "nemotron-3.5-super-vl-free"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "beam-contributor"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "claude-haiku-5-5"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "deepseek-v4-pro"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "gemini-4-argon"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "glm-5.3"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "glm-5.3-flash"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "glm-5.4"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "gpt-5.6-luna"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "gpt-6-luna"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "grok-4.7"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "hy4"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "hy4-flash"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "iceman-contributor-free"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "kimi-k3"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "kimi-k3.1-pro"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "longcat-2.5"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "mimo-v2.6-pro"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "minimax-m3"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "minimax-m3.1-flash"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "minimax-m4"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "muse-ember-1.1-free"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "muse-spark-1.2-contributor"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "muse-spark-1.3-contributor"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "qwen3.7-plus"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "qwen3.8-flash"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "qwen3.8-max"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "qwen4-max"
+        },
+        {
+          "providerID": "opencode-go",
+          "modelID": "step-5"
+        }
+      ]
+    }
+  }
+}

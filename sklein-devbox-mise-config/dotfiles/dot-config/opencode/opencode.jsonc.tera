@@ -80,19 +80,15 @@
           "EXA_API_KEY": "{{ secret(name="EXA_IA_OPENCODE_DEVBOX_APIKEY") }}"
         }
       },
-      // Commented out on 2026-10-30: broken, so it never contributes anything.
-      // The audit reports it as failed and it would fail the same way in a
-      // normal session. Uncomment once the chain is served correctly.
-      // "hindsight": {
-      //   "type": "remote",
-      //   "url": "https://api.hindsight.sklein.internal/mcp/",
-      //   "oauth": false,
-      //   "disabled": true,
-      //   "codemode": false,
-      //   "headers": {
-      //     "Authorization": "Bearer <HINDSIGHT_MCP_TOKEN>"
-      //   }
-      // },
+      "hindsight": {
+        "type": "remote",
+        "url": "https://api.hindsight.sklein.internal/mcp/",
+        "oauth": false,
+        "codemode": false,
+        "headers": {
+          "Authorization": "Bearer {{ secret(name="HINDSIGHT_MCP_TOKEN") }}"
+        }
+      },
       "playwright": {
         "type": "local",
         "command": ["mise", "exec", "--cd", "/", "--", "playwright-mcp", "--no-sandbox"],

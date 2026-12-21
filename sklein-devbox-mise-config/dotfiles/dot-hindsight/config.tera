@@ -1,0 +1,2 @@
+api_url = "https://api.hindsight.sklein.internal"
+api_key = "{{ secret(name="HINDSIGHT_MCP_TOKEN") }}"

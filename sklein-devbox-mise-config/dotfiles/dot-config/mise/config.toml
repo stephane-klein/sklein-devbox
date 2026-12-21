@@ -169,6 +169,7 @@ lsd = "1.2.0"
 "npm:@playwright/mcp" = "0.0.88"
 "npm:@openchamber/web" = "2.11.0"
 "pipx:opencode-history-mcp" = "0.2.0"
+"github:hindsightai/hindsight" = "1.4.0"
 
 # `ttok` (tiktoken) counts the tokens of the system blocks captured by
 # ~/bin/sklein-generate-opencode-context-report. No tokenizer is published for

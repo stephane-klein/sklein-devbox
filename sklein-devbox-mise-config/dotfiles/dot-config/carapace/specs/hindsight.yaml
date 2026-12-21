@@ -1,0 +1,840 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# Generated from the recursive `hindsight --help` output of hindsight 1.4.0.
+# Regenerate it after upgrading hindsight.
+name: "hindsight"
+description: "Hindsight CLI - Semantic memory system"
+parsing: "interspersed"
+persistentflags:
+  "-o, --output=": "Output format (pretty, json, yaml) [default: pretty] [possible values: pretty, json, yaml]"
+  "-v, --verbose": "Show verbose output including full requests and responses"
+  "-p, --profile=": "Named profile to load from ~/.hindsight/cli-profiles/<name>.toml (env var HINDSIGHT_PROFILE is used if this flag is omitted). Environment variables (HINDSIGHT_API_URL / HINDSIGHT_API_KEY) still override profile values [env: HINDSIGHT_PROFILE=]"
+  "-h, --help": "Print help"
+flags:
+  "-V, --version": "Print version"
+completion:
+  flag:
+    "output": ["pretty", "json", "yaml"]
+commands:
+  - name: "bank"
+    description: "Manage banks (list, create, update, profile, stats, mission, graph, delete)"
+    commands:
+      - name: "list"
+        description: "List all banks"
+      - name: "create"
+        description: "Create a new bank"
+        flags:
+          "-n, --name=": "Bank name"
+          "-m, --mission=": "Mission statement"
+          "--skepticism=": "Skepticism trait (1-5)"
+          "--literalism=": "Literalism trait (1-5)"
+          "--empathy=": "Empathy trait (1-5)"
+      - name: "update"
+        description: "Update bank properties (partial update)"
+        flags:
+          "-n, --name=": "Bank name"
+          "-m, --mission=": "Mission statement"
+          "--skepticism=": "Skepticism trait (1-5)"
+          "--literalism=": "Literalism trait (1-5)"
+          "--empathy=": "Empathy trait (1-5)"
+      - name: "disposition"
+        description: "Get bank disposition and profile"
+      - name: "stats"
+        description: "Get memory statistics for a bank"
+      - name: "name"
+        description: "Set bank name"
+      - name: "mission"
+        description: "Set bank mission"
+      - name: "graph"
+        description: "Get memory graph data"
+        flags:
+          "-t, --fact-type=": "Filter by fact type (world, experience, observation)"
+          "-l, --limit=": "Maximum nodes to return [default: 1000]"
+        completion:
+          flag:
+            "fact-type": ["world", "experience", "observation"]
+      - name: "delete"
+        description: "Delete a bank and all its data"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "alias"
+        description: "Manage the extra ids this bank also answers to"
+        commands:
+          - name: "list"
+            description: "List the ids that also reach this bank"
+          - name: "add"
+            description: "Add an id that also reaches this bank"
+          - name: "primary"
+            description: "Show this bank under one of its aliases instead of its own id"
+            flags:
+              "--clear": "Go back to showing the bank's own id"
+          - name: "remove"
+            description: "Stop an id reaching this bank (the bank and its memories are untouched)"
+            flags:
+              "-y, --yes": "Skip confirmation prompt"
+      - name: "consolidate"
+        description: "Trigger consolidation to create/update observations"
+        flags:
+          "--wait": "Wait for consolidation to complete (poll for status)"
+          "--poll-interval=": "Poll interval in seconds (only used with --wait) [default: 10]"
+      - name: "clear-observations"
+        description: "Clear all observations for a bank"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "config"
+        description: "Get bank configuration (hierarchical overrides)"
+        flags:
+          "--overrides-only": "Show only bank-specific overrides (not full resolved config)"
+      - name: "set-config"
+        description: "Update bank configuration (set hierarchical overrides)"
+        flags:
+          "--llm-provider=": "LLM provider override"
+          "--llm-model=": "LLM model override"
+          "--llm-api-key=": "LLM API key override"
+          "--llm-base-url=": "LLM base URL override"
+          "--retain-mission=": "Retain mission: what to focus on during fact extraction"
+          "--retain-extraction-mode=": "Retain extraction mode (concise, verbose, custom)"
+          "--retain-chunk-size=": "Target maximum characters for each content chunk during retain"
+          "--retain-structured-chunk-size=": "Maximum characters for a JSONL line or conversation turn to keep whole during retain"
+          "--observations-mission=": "Observations mission: what to synthesize into durable observations"
+          "--reflect-mission=": "Reflect mission: first-person identity for reflect operations"
+          "--disposition-skepticism=": "Disposition skepticism trait (1-5)"
+          "--disposition-literalism=": "Disposition literalism trait (1-5)"
+          "--disposition-empathy=": "Disposition empathy trait (1-5)"
+          "--knowledge-banks=": "Knowledge banks recall and reflect also search (comma-separated ids; '' unlinks all)"
+      - name: "reset-config"
+        description: "Reset bank configuration to defaults (remove all overrides)"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "set-disposition"
+        description: "Set disposition traits directly (1-5 each, stored as bank config)"
+        flags:
+          "--skepticism=": ""
+          "--literalism=": ""
+          "--empathy=": ""
+      - name: "consolidation-recover"
+        description: "Recover from a stalled consolidation"
+      - name: "export-template"
+        description: "Export a bank template manifest (config + mental models + directives)"
+        flags:
+          "--out=": "Write manifest to this file instead of stdout"
+        completion:
+          flag:
+            "out": ["$files"]
+      - name: "import-template"
+        description: "Import a bank template manifest from a JSON file"
+        flags:
+          "--dry-run": "Validate the manifest without applying changes"
+        completion:
+          positional:
+            - []
+            - ["$files"]
+      - name: "template-schema"
+        description: "Print the bank template JSON schema"
+  - name: "memory"
+    description: "Manage memories (list, get, recall, reflect, retain, clear)"
+    commands:
+      - name: "observation-tree"
+        description: "Show the bank's observations as a tree of topic files (an Open Knowledge Format bundle), or write the bundle to a folder with --out"
+        flags:
+          "--tags=": "Only observations carrying these tags (comma-separated, e.g. team:a)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict, exact (default: any)"
+          "--out=": "Write every file's markdown under this directory instead of printing the tree"
+        completion:
+          flag:
+            "tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+            "out": ["$files"]
+      - name: "list"
+        description: "List memory units with pagination"
+        flags:
+          "-t, --fact-type=": "Filter by fact type (world, experience, observation)"
+          "-q, --query=": "Substring filter on memory text and context (unindexed scan, for browsing; use recall to search)"
+          "-l, --limit=": "Maximum number of results [default: 100]"
+          "-s, --offset=": "Offset for pagination [default: 0]"
+        completion:
+          flag:
+            "fact-type": ["world", "experience", "observation"]
+      - name: "get"
+        description: "Get a specific memory unit by ID"
+      - name: "get-many"
+        description: "Get several memory units by ID in one request (up to 100); lists the IDs not found"
+      - name: "recall"
+        description: "Recall memories using semantic search"
+        flags:
+          "-t, --fact-type=": "Fact types to search (world, experience, observation) [default: world experience observation]"
+          "-b, --budget=": "Thinking budget (low, mid, high) [default: mid]"
+          "--max-tokens=": "Maximum tokens for results [default: 4096]"
+          "--trace": "Show trace information"
+          "--include-chunks": "Include chunks in results"
+          "--chunk-max-tokens=": "Maximum tokens for chunks (only used with --include-chunks) [default: 8192]"
+          "--tags=": "Filter by tags (comma-separated, e.g. user:alice,team)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict (default: any)"
+          "--query-timestamp=": "Reference timestamp for recall (ISO 8601, e.g. 2023-05-30T23:40:00)"
+          "--prefer-observations?": "Prefer observations: drop raw facts a returned observation was consolidated from (no effect unless observation + a raw type are both recalled). Bare flag = true, `--prefer-observations=false` to turn off; omitted = bank default [possible values: true, false]"
+          "--window-start=": "Start of the time window to search over (ISO 8601; no offset means UTC). Requires --window-end"
+          "--window-end=": "End of the time window. Ranks memories dated in the window higher; it does not hide the ones outside it"
+        completion:
+          flag:
+            "fact-type": ["world", "experience", "observation"]
+            "budget": ["low", "mid", "high"]
+            "tags-match": ["any", "all", "any_strict", "all_strict"]
+            "prefer-observations": ["true", "false"]
+      - name: "reflect"
+        description: "Generate answers using bank identity (reflect/reasoning)"
+        flags:
+          "-b, --budget=": "Thinking budget (low, mid, high) [default: mid]"
+          "-c, --context=": "Additional context"
+          "-m, --max-tokens=": "Maximum tokens for the response (server default: 4096)"
+          "-s, --schema=": "Path to JSON schema file for structured output"
+          "--tags=": "Filter by tags (comma-separated, e.g. user:alice,team)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict (default: any)"
+          "--include-facts": "Include source facts (based_on) in the response"
+          "--fact-types=": "Restrict fact retrieval to these fact types (comma-separated: world, experience, observation)"
+          "--exclude-mental-models": "Exclude all mental models from the reflect loop"
+          "--exclude-mental-model-ids=": "Exclude specific mental models by ID (comma-separated)"
+          "--abstain": "Allow an empty answer when memory holds nothing that answers the query"
+        completion:
+          flag:
+            "budget": ["low", "mid", "high"]
+            "schema": ["$files"]
+            "tags-match": ["any", "all", "any_strict", "all_strict"]
+            "fact-types": ["world", "experience", "observation"]
+      - name: "retain"
+        description: "Store (retain) a single memory"
+        flags:
+          "-d, --doc-id=": "Document ID (auto-generated if not provided)"
+          "-c, --context=": "Context for the memory"
+          "-t, --timestamp=": "When the content occurred (ISO 8601 datetime, e.g. 2024-01-15T10:30:00Z or 2024-01-15). Pass \"unset\" to store without a timestamp. Omit to default to now"
+          "--async": "Queue for background processing"
+          "--document-tags=": "Deprecated document-level tags (comma-separated). Prefer item-level tags"
+      - name: "retain-files"
+        description: "Bulk import memories from files (retain). Each file is stored under a document id built from its path relative to the current dir (`notes/a/README.md` -> `notes_a_README.md`), so re-running updates it"
+        flags:
+          "-r, --recursive": "Search directories recursively"
+          "-c, --context=": "Context for all memories"
+          "--async": "Queue for background processing"
+          "-s, --strategy=": "Named retain strategy to use for these files (overrides the bank's default strategy)"
+        completion:
+          positional:
+            - []
+            - ["$files"]
+      - name: "delete"
+        description: "Delete a memory unit"
+      - name: "clear"
+        description: "Clear all memories for a bank"
+        flags:
+          "-t, --fact-type=": "Fact type to clear (world, experience, observation). If not specified, clears all types [possible values: world, experience, observation]"
+          "-y, --yes": "Skip confirmation prompt"
+        completion:
+          flag:
+            "fact-type": ["world", "experience", "observation"]
+      - name: "history"
+        description: "Show the observation history for a memory unit"
+      - name: "clear-observations"
+        description: "Clear the observations derived from a single memory unit"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+  - name: "document"
+    description: "Manage documents (list, get, delete)"
+    commands:
+      - name: "list"
+        description: "List documents for a bank"
+        flags:
+          "-q, --query=": "Search query to filter documents"
+          "-d, --date=": "Filter by date (yesterday, today, YYYY-MM-DD, or all)"
+          "-l, --limit=": "Maximum number of results [default: 100]"
+          "-s, --offset=": "Offset for pagination [default: 0]"
+          "--tags=": "Only documents carrying these tags (comma-separated)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict, exact (default: any_strict, which leaves untagged documents out)"
+          "--tag-groups=": "Compound tag filter as JSON, same shape as recall's tag_groups (not combined with --tags)"
+        completion:
+          flag:
+            "tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+      - name: "get"
+        description: "Get a specific document by ID"
+      - name: "history"
+        description: "Show what each change did to a document's facts and observations (rebuilt from operations)"
+        flags:
+          "-l, --limit=": "Maximum number of operations to read [default: 50]"
+          "-s, --offset=": "Offset for pagination, in operations [default: 0]"
+      - name: "delete"
+        description: "Delete a document and all its memory units"
+      - name: "delete-many"
+        description: "Delete every document matching a filter, as one background operation. All given filters must match; at least one is required. Use --dry-run to see the counts first"
+        flags:
+          "--document-id=": "Only these document ids (repeatable)"
+          "--id-prefix=": "Documents whose id starts with this (case-sensitive, literal)"
+          "--tag=": "Documents carrying these tags (repeatable)"
+          "--tags-match=": "How to match tags: any, all, any_strict (default), all_strict, exact"
+          "--metadata=": "Documents whose retain metadata has this pair, as KEY=VALUE (repeatable)"
+          "--dry-run": "Only count what would be deleted; change nothing"
+      - name: "update"
+        description: "Update a document's tags or observation scopes without re-extracting it"
+        flags:
+          "--tags=": "New tag list (comma-separated); `--tags \"\"` removes every tag. Triggers observation invalidation + re-consolidation"
+          "--add-tags=": "Tags to add, keeping the others (comma-separated)"
+          "--remove-tags=": "Tags to remove, keeping the others (comma-separated; applied before --add-tags)"
+          "--observation-scopes=": "New observation scopes: per_tag, combined, all_combinations, shared, or a JSON list of tag lists (e.g. '[[\"user:alice\"]]'). Memories whose scopes move are re-consolidated"
+        completion:
+          flag:
+            "observation-scopes": ["per_tag", "combined", "all_combinations", "shared"]
+  - name: "entity"
+    description: "Manage entities (list, get, regenerate)"
+    commands:
+      - name: "list"
+        description: "List entities for a bank"
+        flags:
+          "-l, --limit=": "Maximum number of results [default: 100]"
+      - name: "get"
+        description: "Get detailed information about an entity"
+      - name: "regenerate"
+        description: "Regenerate observations for an entity"
+  - name: "tag"
+    description: "Manage tags (list)"
+    commands:
+      - name: "list"
+        description: "List tags in a bank"
+        flags:
+          "-q, --query=": "Wildcard search query (e.g., 'user:*')"
+          "-l, --limit=": "Maximum number of results [default: 100]"
+          "-s, --offset=": "Offset for pagination [default: 0]"
+  - name: "chunk"
+    description: "Manage chunks (get)"
+    commands:
+      - name: "get"
+        description: "Get a specific chunk by ID"
+  - name: "operation"
+    description: "Manage async operations (list, get, cancel, retry, delete)"
+    commands:
+      - name: "list"
+        description: "List async operations for a bank"
+      - name: "get"
+        description: "Get the status of a specific operation"
+      - name: "cancel"
+        description: "Cancel a pending or in-flight async operation"
+      - name: "retry"
+        description: "Retry a failed async operation"
+      - name: "delete"
+        description: "Permanently delete a terminal async operation"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+  - name: "session"
+    description: "Sessions: list, show, read turns, search, append, update, delete"
+    commands:
+      - name: "list"
+        description: "List a bank's sessions, most recently active first"
+        flags:
+          "-q, --query=": "Match on the session id"
+          "-l, --limit=": "Maximum number of results [default: 50]"
+          "-s, --offset=": "Offset for pagination [default: 0]"
+      - name: "get"
+        description: "Show one session: counts, recent checks, notes"
+        flags:
+          "--trace": "Also print, for each note, the steps that made it"
+      - name: "turns"
+        description: "Read a session's turns in order: what was said, the tools called and their output"
+        flags:
+          "--from-seq=": "The first turn to show [default: 1]"
+          "--to-seq=": "The last turn to show"
+          "-l, --limit=": "Maximum number of turns [default: 100]"
+      - name: "search"
+        description: "Search what was said in a bank's sessions, best match first"
+        flags:
+          "--session=": "Only this session (repeat for more)"
+          "--start-date=": "Only turns from this time on (ISO 8601)"
+          "--end-date=": "Only turns before this time (ISO 8601)"
+          "--role=": "Only what this side said: user or assistant"
+          "-l, --limit=": "Maximum number of hits [default: 25]"
+        completion:
+          flag:
+            "role": ["user", "assistant", "tool", "system"]
+      - name: "update"
+        description: "Change a session's flags"
+        flags:
+          "--document=": "Save the conversation into its document, where memories are extracted [possible values: true, false]"
+          "--thoughts=": "Follow the session live and send thoughts back [possible values: true, false]"
+          "--drop-saved-turns=": "Delete the turns once they are saved into the document [possible values: true, false]"
+          "--index-tool-output=": "Make tool outputs searchable [possible values: true, false]"
+        completion:
+          flag:
+            "document": ["true", "false"]
+            "thoughts": ["true", "false"]
+            "drop-saved-turns": ["true", "false"]
+            "index-tool-output": ["true", "false"]
+      - name: "append"
+        description: "Send events to a session (creating it), and print the notes it has for you"
+        flags:
+          "--messages-file=": "A JSON file holding an array of OpenAI-style messages, each with an `id` (instead of one message from the flags)"
+          "--id=": "The message's own id: sending it again stores nothing twice (default: a fresh one)"
+          "--role=": "Who said it: user, assistant, tool, system [default: user]"
+          "--text=": "What was said (or, with --role tool, what the tool returned)"
+          "--tool-call-id=": "With --role tool: the tool call this answers"
+          "--turn-end": "The assistant finished its turn: the turn is saved into memory"
+          "--document=": "Save the conversation into its document, where memories are extracted [possible values: true, false]"
+          "--thoughts=": "Follow the session live and send thoughts back [possible values: true, false]"
+          "--drop-saved-turns=": "Delete the turns once they are saved into the document [possible values: true, false]"
+          "--index-tool-output=": "Make tool outputs searchable [possible values: true, false]"
+          "--acked-thought=": "The seq of the last note you delivered: only notes after it come back"
+        completion:
+          flag:
+            "messages-file": ["$files"]
+            "role": ["user", "assistant", "tool", "system"]
+            "document": ["true", "false"]
+            "thoughts": ["true", "false"]
+            "drop-saved-turns": ["true", "false"]
+            "index-tool-output": ["true", "false"]
+      - name: "delete"
+        description: "Delete a session (the document it saved stays)"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+  - name: "mental-model"
+    description: "Manage mental models (user-curated summaries)"
+    commands:
+      - name: "list"
+        description: "List mental models for a bank"
+      - name: "search"
+        description: "Search mental models (hybrid full-text + vector), the ones behind pages included"
+        flags:
+          "--limit=": "Maximum results to return (1-50)"
+          "--tags=": "Only mental models carrying these tags (comma-separated, e.g. user:alice,team)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict, exact (default: any, which also returns untagged mental models)"
+          "--tag-groups=": "Compound tag filter as JSON, same shape as recall's tag_groups"
+          "--min-scores=": "Score floors as JSON, same shape as recall's min_scores, e.g. '{\"semantic\":0.5}'. Only semantic (vector similarity, 0-1) and keyword (BM25) apply, each dropping results only from its own half of the search"
+        completion:
+          flag:
+            "tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+      - name: "get"
+        description: "Get a specific mental model"
+      - name: "create"
+        description: "Create a new mental model"
+        flags:
+          "--id=": "Optional custom ID for the mental model (alphanumeric lowercase with hyphens)"
+          "--tags=": "Tags for scoped visibility (comma-separated)"
+          "--max-tokens=": "Maximum tokens for generated content (256-8192) [default: 2048]"
+          "--tags-match=": "How the model's tags filter source memories on refresh: any, all, any_strict, all_strict, exact. When omitted, a tagged model defaults to all_strict (a memory must carry every tag); pass \"any\" to match memories carrying any of the tags"
+          "--trigger-refresh-after-consolidation": "Refresh this mental model automatically after observations consolidation"
+          "--trigger-mode=": "Refresh mode: full (default) regenerates the content from scratch on each refresh, delta edits the existing content in place"
+        completion:
+          flag:
+            "trigger-mode": ["full", "delta"]
+      - name: "update"
+        description: "Update a mental model"
+        flags:
+          "--name=": "New name"
+          "--source-query=": "New source query"
+          "--max-tokens=": "New maximum tokens for generated content"
+          "--tags=": "Replace tags (comma-separated)"
+          "--trigger-refresh-after-consolidation=": "Enable/disable automatic refresh after observations consolidation [possible values: true, false]"
+          "--trigger-mode=": "Refresh mode: full or delta. Trigger settings you do not pass keep their stored values"
+          "--trigger-refresh-cron=": "Cron expression (UTC, 5-field, e.g. '0 3 * * *') for scheduled refreshes. Setting one turns off refresh-after-consolidation, which it is mutually exclusive with. Empty string removes the schedule"
+          "--trigger-full-refresh-cron=": "Cron expression (UTC, 5-field, e.g. '0 3 * * 0') for a scheduled FULL refresh of a delta model: on this schedule the content is rewritten from scratch, independent of the other triggers and without changing the mode. Empty string removes the schedule"
+          "--trigger-min-refresh-interval-seconds=": "Minimum seconds between two automatic refreshes (0 disables the floor)"
+          "--trigger-tags-match=": "How the model's tags filter memories during refresh: any, all, any_strict, all_strict, exact. Pass an empty string to fall back to the server default"
+          "--trigger-keep-trace=": "Record how each refresh reached its result under reflect_response.trace [possible values: true, false]"
+          "--trigger-exclude-mental-models=": "Exclude all mental models from the reflect loop during refresh [possible values: true, false]"
+        completion:
+          flag:
+            "trigger-refresh-after-consolidation": ["true", "false"]
+            "trigger-mode": ["full", "delta"]
+            "trigger-tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+            "trigger-keep-trace": ["true", "false"]
+            "trigger-exclude-mental-models": ["true", "false"]
+      - name: "delete"
+        description: "Delete a mental model"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "refresh"
+        description: "Refresh a mental model (re-run the source query)"
+        flags:
+          "--full": "Rewrite the content from scratch this once (a full refresh), whatever the model's mode; the mode itself is not changed"
+      - name: "dry-run-refresh"
+        description: "Preview a refresh without changing the mental model"
+      - name: "history"
+        description: "Get the change history of a mental model"
+  - name: "pages"
+    description: "Manage the bank's pages (folder/page tree, search, export)"
+    commands:
+      - name: "tree"
+        description: "Show the folder/page tree for a bank"
+        flags:
+          "--tags=": "Only pages carrying these tags (comma-separated, e.g. user:alice,team)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict, exact (default: any, which also returns untagged pages)"
+          "--tag-groups=": "Compound tag filter as JSON, same shape as recall's tag_groups"
+        completion:
+          flag:
+            "tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+      - name: "create-folder"
+        description: "Create a folder"
+        flags:
+          "--parent-id=": "Parent folder ID (omit to create at the root)"
+      - name: "create-page"
+        description: "Create a page (content is generated in the background)"
+        flags:
+          "--parent-id=": "Parent folder ID (omit to create at the root)"
+          "--tags=": "Tags scoping which memories the page is built from (comma-separated). A `type:<x>` tag also sets the page's rendered type"
+          "--max-tokens=": "Maximum tokens for generated content (server default: 4096)"
+          "--mode=": "Refresh mode: full or delta. Omit to keep the page default (delta)"
+          "--fact-types=": "Fact types the page is built from (comma-separated): world, experience, observation. Omit to keep the page default (observation)"
+        completion:
+          flag:
+            "mode": ["full", "delta"]
+            "fact-types": ["world", "experience", "observation"]
+      - name: "get-page"
+        description: "Read a page as a markdown document"
+      - name: "search"
+        description: "Search pages (hybrid full-text + vector)"
+        flags:
+          "--limit=": "Maximum results to return (1-50)"
+          "--tags=": "Only pages carrying these tags (comma-separated, e.g. user:alice,team)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict, exact (default: any, which also returns untagged pages)"
+          "--tag-groups=": "Compound tag filter as JSON, same shape as recall's tag_groups"
+          "--min-scores=": "Score floors as JSON, same shape as recall's min_scores, e.g. '{\"semantic\":0.5}'. Only semantic (vector similarity, 0-1) and keyword (BM25) apply, each dropping results only from its own half of the search"
+        completion:
+          flag:
+            "tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+      - name: "update"
+        description: "Rename/move a node, or update a page's options"
+        flags:
+          "--name=": "New name"
+          "--parent-id=": "New parent folder ID"
+          "--source-query=": "Pages only: new question. Changing it rebuilds the page"
+          "--tags=": "Pages only: replace tags (comma-separated)"
+          "--max-tokens=": "Pages only: new maximum tokens for generated content"
+      - name: "delete"
+        description: "Delete a folder or page and its whole subtree"
+        flags:
+          "-y, --yes": "Skip the confirmation prompt"
+      - name: "export"
+        description: "Export all pages as a markdown bundle"
+  - name: "kb"
+    description: "Manage knowledge banks: files and texts searched as they are, without memory extraction"
+    commands:
+      - name: "list"
+        description: "List knowledge banks"
+        flags:
+          "-q, --query=": "Only banks whose id contains this text (case-insensitive)"
+          "--limit=": "Maximum number of banks to return [default: 100]"
+          "--offset=": "Offset for pagination [default: 0]"
+      - name: "create"
+        description: "Create a knowledge bank (its id shares the id space of memory banks)"
+      - name: "get"
+        description: "Show a knowledge bank with its document and passage counts"
+      - name: "delete"
+        description: "Delete a knowledge bank with all its documents and files"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "config"
+        description: "Show how the bank splits files: every setting, and which ones it overrides"
+        flags:
+          "--overrides-only": "Show only this bank's overrides"
+      - name: "set-config"
+        description: "Override ingest settings (e.g. --set text_passage_tokens=256 --set disabled_media_types='[\"video\"]'). A change applies to files ingested from then on"
+        flags:
+          "--set=": "Setting to override, as KEY=VALUE. VALUE is read as JSON when it parses, else as text"
+          "--unset=": "Setting whose override to remove (back to the server default)"
+      - name: "reset-config"
+        description: "Remove every override of a knowledge bank"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "ingest"
+        description: "Upload files or folders: each file becomes one document, split into passages and embedded in the background. Its document id is its path relative to the current dir (`docs/a/manual.pdf` -> `docs_a_manual.pdf`), so uploading it again replaces it"
+        flags:
+          "--document-id=": "Document id to store the file under (only with a single file)"
+          "--tags=": "Tags for every uploaded document (comma-separated)"
+          "-s, --strategy=": "Ingestion strategy (one of the server's HINDSIGHT_API_KB_INGEST_STRATEGIES)"
+          "--wait": "Wait until every document is searchable (or failed)"
+        completion:
+          positional:
+            - []
+          positionalany: ["$files"]
+      - name: "ingest-text"
+        description: "Ingest a text as a markdown document. Returns once it is searchable, unless --async"
+        flags:
+          "--document-id=": "Document id; ingesting the same id again replaces the document"
+          "--filename=": "Filename to show for the document (default: <document_id>.md)"
+          "--tags=": "Tags for the document (comma-separated)"
+          "-s, --strategy=": "Ingestion strategy (one of the server's HINDSIGHT_API_KB_INGEST_STRATEGIES)"
+          "--async": "Queue the document and return at once"
+      - name: "search"
+        description: "Search passages by meaning, with a text, an image, a video clip, or several together"
+        flags:
+          "--image=": "Image file to search with"
+          "--video=": "MP4 clip to search with"
+          "-b, --budget=": "How deep the search ranks: low, mid, high (server default: mid)"
+          "--max-tokens=": "What the results may weigh in all, in tokens (server default: 4096)"
+          "--tags=": "Only documents carrying these tags (comma-separated)"
+          "--tags-match=": "Tag matching mode: any, all, any_strict, all_strict, exact (default: any, which also returns untagged documents)"
+          "--tag-groups=": "Compound tag filter as JSON, same shape as recall's tag_groups"
+          "--document-ids=": "Only these documents (comma-separated ids)"
+          "--media-types=": "Only these media types (comma-separated): document, image, audio, video, text"
+          "--no-rerank": "Keep the search's own order instead of reranking the best hits"
+          "--trace": "Also show how the search ranked and what the token budget kept"
+        completion:
+          flag:
+            "budget": ["low", "mid", "high"]
+            "tags-match": ["any", "all", "any_strict", "all_strict", "exact"]
+            "media-types": ["document", "image", "audio", "video", "text"]
+      - name: "list-documents"
+        description: "List a knowledge bank's documents"
+        flags:
+          "-q, --query=": "Only documents whose id or filename contains this text"
+          "--status=": "Only documents in this status: pending, processing, ready, failed"
+          "--media-type=": "Only documents of this media type: document, image, audio, video, text"
+          "--tags=": "Only documents carrying these tags (comma-separated)"
+          "--limit=": "Maximum number of documents to return (1-500) [default: 50]"
+          "--offset=": "Offset for pagination [default: 0]"
+        completion:
+          flag:
+            "status": ["pending", "processing", "ready", "failed"]
+            "media-type": ["document", "image", "audio", "video", "text"]
+      - name: "get-document"
+        description: "Show a document with its passages"
+      - name: "delete-document"
+        description: "Delete a document"
+      - name: "download"
+        description: "Download a document's original file"
+        flags:
+          "--out=": "Where to write it (`-` for stdout; default: the document's filename in the current dir)"
+        completion:
+          flag:
+            "out": ["$files"]
+      - name: "passage-media"
+        description: "Download one passage's media: its page image, image, or audio/video window"
+        flags:
+          "--out=": "Where to write it (`-` for stdout)"
+        completion:
+          flag:
+            "out": ["$files"]
+      - name: "operation"
+        description: "Manage a knowledge bank's background operations (ingests): list, get, cancel, retry, delete"
+        commands:
+          - name: "list"
+            description: "List async operations for a bank"
+          - name: "get"
+            description: "Get the status of a specific operation"
+          - name: "cancel"
+            description: "Cancel a pending or in-flight async operation"
+          - name: "retry"
+            description: "Retry a failed async operation"
+          - name: "delete"
+            description: "Permanently delete a terminal async operation"
+            flags:
+              "-y, --yes": "Skip confirmation prompt"
+      - name: "list-tags"
+        description: "List the document tags of a knowledge bank, with how many documents carry each"
+        flags:
+          "-q, --query=": "Wildcard pattern to filter tags (e.g. 'team:*'), case-insensitive"
+          "--limit=": "Maximum number of tags to return [default: 100]"
+          "--offset=": "Offset for pagination [default: 0]"
+  - name: "directive"
+    description: "Manage directives (behavioral rules)"
+    commands:
+      - name: "list"
+        description: "List directives for a bank"
+      - name: "get"
+        description: "Get a specific directive"
+      - name: "create"
+        description: "Create a new directive"
+        flags:
+          "--priority=": "Priority — higher-priority directives are injected first [default: 0]"
+      - name: "update"
+        description: "Update a directive"
+        flags:
+          "--name=": "New name"
+          "--content=": "New content"
+          "--is-active=": "Enable or disable the directive [possible values: true, false]"
+          "--priority=": "New priority (higher = injected first)"
+        completion:
+          flag:
+            "is-active": ["true", "false"]
+      - name: "delete"
+        description: "Delete a directive"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+  - name: "webhook"
+    description: "Manage webhooks (list, create, update, delete, deliveries)"
+    commands:
+      - name: "list"
+        description: "List webhooks configured for a bank"
+      - name: "create"
+        description: "Create a new webhook"
+        flags:
+          "--event-types=": "Event types (comma-separated). Defaults to consolidation.completed"
+          "--disabled": "Start disabled"
+          "--secret=": "HMAC-SHA256 signing secret"
+      - name: "update"
+        description: "Update an existing webhook"
+        flags:
+          "--url=": "New target URL"
+          "--event-types=": "Replace event types (comma-separated)"
+          "--enabled=": "Enable or disable [possible values: true, false]"
+          "--secret=": "Replace the signing secret"
+        completion:
+          flag:
+            "enabled": ["true", "false"]
+      - name: "delete"
+        description: "Delete a webhook"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"
+      - name: "deliveries"
+        description: "List recent delivery attempts for a webhook"
+        flags:
+          "--cursor=": "Pagination cursor"
+          "-l, --limit=": "Maximum number of deliveries to return"
+  - name: "audit"
+    description: "Inspect audit logs (list, get, stats)"
+    commands:
+      - name: "list"
+        description: "List audit log entries for a bank"
+        flags:
+          "--action=": "Filter by action (e.g. recall, retain)"
+          "--transport=": "Filter by transport (e.g. http, mcp)"
+          "--start-date=": "Start date/time (ISO 8601)"
+          "--end-date=": "End date/time (ISO 8601)"
+          "-l, --limit=": "Maximum number of entries"
+          "-s, --offset=": "Offset for pagination"
+      - name: "get"
+        description: "Show one audit log entry with its full request and response"
+      - name: "stats"
+        description: "Show audit log statistics bucketed over time"
+        flags:
+          "--action=": "Filter by action"
+          "--period=": "Time period (e.g. day, week, month)"
+        completion:
+          flag:
+            "period": ["day", "week", "month"]
+  - name: "fs"
+    description: "Mirror a bank's pages as a live local folder of markdown files"
+    commands:
+      - name: "mount"
+        description: "Mirror the bank into <dir> and keep it refreshed (foreground; Ctrl-C to stop)"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+          "--once": "Run a single pass instead of looping"
+          "--detach": "Run in the background (alias for `fs start`)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "start"
+        description: "Mount in the background (alias for: mount --detach)"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "stop"
+        description: "Stop the background daemon for <dir>"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "restart"
+        description: "Restart the background daemon"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "sync"
+        description: "Run a single refresh pass and exit"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "status"
+        description: "Show daemon + last-sync health for <dir> (exits non-zero when unhealthy)"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+          "--stale-after=": "Seconds before a sync is considered \"stale\" (default: max(interval×3, 15))"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "list"
+        description: "List the bank's folders + pages (no files written)"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "logs"
+        description: "Print the tail of the background daemon log"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+      - name: "unmount"
+        description: "Stop the daemon and delete mirrored files + control data"
+        flags:
+          "-b, --bank=": "Bank to mirror (env: HINDSIGHT_BANK_ID)"
+          "-u, --api-url=": "API base URL override (defaults to the CLI's configured endpoint)"
+          "-t, --token=": "Bearer token override"
+          "-i, --interval=": "Refresh interval in seconds (default: 30)"
+          "--writable": "Make mirrored files editable (default: read-only; still one-way)"
+        completion:
+          positional:
+            - ["$directories"]
+  - name: "health"
+    description: "Check API health status"
+  - name: "metrics"
+    description: "Get Prometheus metrics"
+  - name: "version"
+    description: "Get API version information"
+  - name: "explore"
+    description: "Interactive TUI explorer (k9s-style) for navigating banks, memories, entities, and performing recall/reflect"
+  - name: "ui"
+    description: "Launch the web-based control plane UI"
+  - name: "configure"
+    description: "Configure the CLI (API URL, API key, etc.)"
+    flags:
+      "--api-url=": "API URL to connect to (interactive prompt if not provided)"
+      "--api-key=": "API key for authentication (sent as Bearer token)"
+  - name: "profile"
+    description: "Manage named connection profiles (~/.hindsight/cli-profiles/<name>.toml)"
+    commands:
+      - name: "create"
+        description: "Create or overwrite a profile"
+        flags:
+          "--api-url=": "API URL (required)"
+          "--api-key=": "API key (optional; stored in profile file with 0600 permissions)"
+      - name: "list"
+        description: "List all known profiles"
+      - name: "show"
+        description: "Show the contents of a profile"
+      - name: "delete"
+        description: "Delete a profile"
+        flags:
+          "-y, --yes": "Skip confirmation prompt"

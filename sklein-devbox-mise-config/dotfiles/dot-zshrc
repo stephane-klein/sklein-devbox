@@ -49,10 +49,13 @@ __pitchfork
 
 export CARAPACE_EXCLUDES=mise
 
+typeset -ga _carapace_commands=()
+
 if command -v carapace &> /dev/null; then
     export CARAPACE_BRIDGES='zsh,bash'
     zstyle ':completion:*' format $'%{\e[2;37m%}Completing %d%{\e[m%}'
     source <(carapace _carapace)
+    _carapace_commands=(${(k)_comps[(R)_carapace_completer]})
     # `carapace _carapace` unconditionally prepends its shim directory
     # (~/.config/carapace/bin, used for runnable specs only) to PATH. Because
     # this block runs after `mise activate`, that entry lands before the mise
@@ -60,6 +63,28 @@ if command -v carapace &> /dev/null; then
     # PATH: a mise-managed tool must win over a shim of the same name, and a
     # shim still resolves under its own name.
     path=(${path:#$HOME/.config/carapace/bin} $HOME/.config/carapace/bin)
+fi
+
+# `mise hook-env` runs again when the environment changes, for example on
+# entering a directory with a `mise.toml`. It installs its own completion
+# stubs for the managed tools. These stubs replace the `compdef` entries that
+# carapace registered. For example, `jj` falls back to its native completion,
+# which does not know the aliases from the jj config. Run carapace again after
+# each mise hook so its completions win.
+if (( ${+functions[_mise_hook]} && ${#_carapace_commands} )); then
+    _carapace_restore_completions() {
+        local command
+        local -a replaced=()
+        for command in $_carapace_commands; do
+            [[ ${_comps[$command]-} == _carapace_completer ]] || replaced+=($command)
+        done
+        (( ${#replaced} )) && compdef _carapace_completer $replaced
+    }
+    functions[_mise_hook_before_carapace]=$functions[_mise_hook]
+    _mise_hook() {
+        _mise_hook_before_carapace "$@"
+        _carapace_restore_completions
+    }
 fi
 
 # gopass has no carapace completer: use its native zsh completion.

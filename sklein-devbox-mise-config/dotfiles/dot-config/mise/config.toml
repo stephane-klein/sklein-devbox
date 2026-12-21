@@ -74,11 +74,11 @@ exclude = ["gopass"]
 
 [tools]
 age = "1.4.0"
-gopass = "1.17.8"
-fnox = { version = "1.53.0", workflow = "release.yml" }
+gopass = "1.18.0"
+fnox = { version = "1.54.0", workflow = "release.yml" }
 tmux = "3.8"
 fzf = "0.76.0"
-atuin = "18.28.0"
+atuin = "18.29.0"
 pitchfork = { version = "2.39.0", workflow = "release.yml@refs/heads/main" }
 
 # Multi-command shell completion engine: dynamic completions for jj, gh,
@@ -89,7 +89,7 @@ carapace = "1.8.6"
 jujutsu = "0.48.0"
 jjui = "0.10.14"
 "github:gastownhall/beads" = "1.4.0"
-"github:dolthub/dolt" = "2.8.4"
+"github:dolthub/dolt" = "2.8.6"
 
 # k9s-style TUI over Beads, with a browser view served by the pitchfork daemon
 # `b9s`.
@@ -100,7 +100,7 @@ jjui = "0.10.14"
 # foreground mode.
 "npm:@seungyeop-lee/beads-desk" = "0.24.0"
 
-starship = "1.28.0"
+starship = "1.28.1"
 "github:dmmulroy/jj-starship" = {
   version = "0.7.4",
   postinstall = "chmod u+x ${MISE_TOOL_INSTALL_PATH}/jj-starship"
@@ -110,26 +110,26 @@ starship = "1.28.0"
 # gum for the input prompts, petname for the default window name, and pipx
 # which mise's pipx backend needs to install the Python tools.
 "aqua:charmbracelet/gum" = "2.0.2"
-pipx = "1.21.5"
+pipx = "1.22.0"
 "pipx:petname" = "2.9"
 
-opencode = "2.5.1"
+opencode = "2.6.5"
 "pipx:opentab-ai" = "v1.37.1"
 
-"npm:@opencode/browse" = "0.4.0"
+"npm:@opencode/browse" = "0.5.1"
 
 # https://github.com/Shlomob/ocmonitor-share
 "pipx:opencode-monitor" = "1.0.6"
 
 ripgrep = "16.0.0"
 fd = "10.5.2"
-node = "26.15.0"
+node = "26.15.1"
 go = "1.27.5"
 neovim = "0.13.0"
 glow = "3.1.0"
 tree-sitter = "0.27.3"
-usage = { version = "7.6.0", workflow = "publish-cli.yml" }
-delta = "0.24.0"
+usage = { version = "7.6.1", workflow = "publish-cli.yml" }
+delta = "0.25.0"
 difftastic = "0.72.0"
 rtk = "1.4.0"
 github-cli = "2.108.0"
@@ -138,7 +138,7 @@ github-cli = "2.108.0"
 # ~/bin/sklein-devbox-backup* scripts (see README, "Backups (rustic)").
 rustic = "0.12.0"
 
-claude-code = "2.1.351"
+claude-code = "2.1.353"
 
 # Forgejo CLI (fj) + extension Actions (fj-ex)
 "forgejo:forgejo-contrib/forgejo-cli" = "0.7.0"
@@ -157,17 +157,17 @@ lsd = "1.2.0"
 "github:newren/git-filter-repo" = "2.47.0"
 
 # Incus client
-"github:lxc/incus" = { version = "7.7", bin = "incus" }
+"github:lxc/incus" = { version = "7.8", bin = "incus" }
 
 # Tooling for OpenCode
-"npm:@upstash/context7-mcp" = "4.9.13"
-"pipx:mcp-server-fetch" = "2026.12.11"
+"npm:@upstash/context7-mcp" = "4.9.15"
+"pipx:mcp-server-fetch" = "2026.12.18"
 "npm:tavily-mcp" = "0.2.22"
 "npm:mcp-searxng" = "2.14.0"
-"npm:exa-mcp-server" = "3.5.2"
-"npm:cc-safety-net" = "2.10.0"
-"npm:@playwright/mcp" = "0.0.87"
-"npm:@openchamber/web" = "2.10.2"
+"npm:exa-mcp-server" = "3.7.0"
+"npm:cc-safety-net" = "2.10.1"
+"npm:@playwright/mcp" = "0.0.88"
+"npm:@openchamber/web" = "2.11.0"
 "pipx:opencode-history-mcp" = "0.2.0"
 
 # `ttok` (tiktoken) counts the tokens of the system blocks captured by

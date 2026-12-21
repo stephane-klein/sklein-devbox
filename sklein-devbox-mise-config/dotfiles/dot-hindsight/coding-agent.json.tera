@@ -1,0 +1,9 @@
+{# Hindsight coding-agent plugin (`~/.hindsight/coding-agent.json`).
+   Memory is disabled by default (`optInOnly`). To enable it for a project,
+   add its absolute path to `mapPathToBank` with the exact bank name as value.
+   The deployed file must stay strict JSON: this comment disappears on render. #}
+{
+  "serverMode": "self-hosted",
+  "apiUrl": "https://api.hindsight.sklein.internal",
+  "optInOnly": true
+}

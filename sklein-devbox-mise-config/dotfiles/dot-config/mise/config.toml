@@ -170,6 +170,7 @@ lsd = "1.2.0"
 "npm:@openchamber/web" = "2.11.0"
 "pipx:opencode-history-mcp" = "0.2.0"
 "github:hindsightai/hindsight" = "1.4.0"
+"npm:@vectorize-io/hindsight-coding-agents" = "0.10.1"
 
 # `ttok` (tiktoken) counts the tokens of the system blocks captured by
 # ~/bin/sklein-generate-opencode-context-report. No tokenizer is published for

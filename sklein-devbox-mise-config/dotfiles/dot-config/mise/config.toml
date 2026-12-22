@@ -116,8 +116,6 @@ pipx = "1.22.0"
 opencode = "2.6.5"
 "pipx:opentab-ai" = "v1.37.1"
 
-"npm:@opencode/browse" = "0.5.1"
-
 # https://github.com/Shlomob/ocmonitor-share
 "pipx:opencode-monitor" = "1.0.6"
 

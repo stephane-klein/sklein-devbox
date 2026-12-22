@@ -140,17 +140,19 @@
           "Authorization": "Bearer {{ secret(name="HOMELAB_THE_ARTIFACT_MCP_TOKEN") }}"
         }
       },
+      // browse mcp talks to the local relay on 127.0.0.1:19988. The relay
+      // listens on 0.0.0.0:19988 so the extensions of remote browsers can
+      // reach it: t14s over Netbird, desktop1 through the local socket proxy
+      // in desktop1. The relay token and the pairing keys stay in
+      // ~/.local/share/browse, so this entry needs no address or secret.
       "browse": {
         "type": "local",
         "command": [
-          "browse",
+          "{{ env.HOME }}/.local/bin/browse",
           "mcp"
         ],
-        "cwd": "~",
-        "pool": true,
-        "environment": {
-          "OPENCODE_BROWSER_RUNTIME": "auto-update"
-        }
+        "cwd": "{{ env.HOME }}",
+        "pool": true
       },
       "corpus-stephane-klein": {
         "type": "remote",

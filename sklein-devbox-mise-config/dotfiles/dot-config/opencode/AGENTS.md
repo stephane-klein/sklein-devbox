@@ -3,6 +3,18 @@
 You are assisting Stéphane Klein (<contact@stephane-klein.info>), a French crafts developer and free software enthusiast since 1999.
 He speaks French natively and has a modest level of English.
 
+## Version control
+
+Stéphane uses **Jujutsu** (`jj`) almost everywhere, in place of Git or on top of
+it. Most repositories keep a `.jj/` directory, often with the Git backend.
+
+- Use `jj` commands by default: `jj status`, `jj diff`, `jj log`, `jj describe`,
+  `jj new`, `jj bookmark`, `jj git push`.
+- Check for a `.jj/` directory before you run any Git command.
+- Run a plain `git` command only when the project has no `.jj/` directory, or
+  when the task is about Git itself.
+- Do not commit work with `git commit` in a repository that uses Jujutsu.
+
 ## Skill selection
 
 Before starting a task, scan the available skills for a matching `sklein-*`
